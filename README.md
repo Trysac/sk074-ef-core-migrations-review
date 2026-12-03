@@ -1,45 +1,45 @@
-# ef-core-migrations-review
+# Trysac.EfCoreMigrationsReview
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk074-ef-core-migrations-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk074-ef-core-migrations-review/actions/workflows/ci.yml)
-
-Review EF Core migrations and LINQ queries in source files: destructive operations, N+1 patterns, client-side evaluation, missing indexes and AsNoTracking. Static, offline
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Review EF Core migrations and LINQ queries in C# source files: destructive operations, N+1 patterns,
+client-side evaluation, missing indexes and AsNoTracking. Static and offline: it never runs
+`dotnet`, never touches a database, never reads environment variables and uses no network.
 
 ## Install
 
-NuGet package `Trysac.EfCoreMigrationsReview`. Until it is published to nuget.org, build it from a release
-tag with `dotnet pack src/Library.csproj`, then reference the package:
-
-```xml
-<PackageReference Include="Trysac.EfCoreMigrationsReview" Version="0.1.0" />
+```
+dotnet add package Trysac.EfCoreMigrationsReview
 ```
 
-Requires .NET 10 or newer. No dependencies outside the base class library.
+Or run from a checkout: `dotnet run --project cli -- scan PATH`. The free skill under
+`skill/ef-core-migrations-review/` needs no build at all.
 
 ## Usage
 
-```csharp
-using Trysac.EfCoreMigrationsReview;
-
-// Normalize trims surrounding whitespace and lower-cases the text.
-var name = Text.Normalize("  Hello World "); // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.Normalize("   "); // throws BlankInputException ("input is blank")
+```
+dotnet run --project cli -- scan src --format md
 ```
 
-## Documentation
+Commands: `efrev scan PATH [--format json|md]` and `efrev rules [--format json|md]`.
+Output for a migration whose `Up` drops a column:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```
+# EF Core review
 
-## License
+Found 1 finding(s).
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+| Rule | Severity | Location | Message |
+|---|---|---|---|
+| SK074-R01 | error | Migrations/20240101_Drop.cs:7 | Up drops a table or column with no backup step |
+```
+
+Rules: R01 drop without backup, R02 NOT NULL or shorter column, R03 query in a loop, R04 `ToList`
+before `Where`, R05 read without `AsNoTracking`, R06 missing or empty `Down`, R07 foreign key
+without index. See `docs/rules.md` and `docs/usage.md`. The rules are line-based heuristics.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | no findings |
+| 1 | at least one finding |
+| 2 | usage error (bad command, flag, format or path) |
