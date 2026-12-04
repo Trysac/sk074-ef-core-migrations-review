@@ -78,3 +78,9 @@ The README now documents `dotnet run --project cli -- scan PATH`, which points a
 - Fix rounds: 3
 - Attempts: 1
 - State at writing: ready
+
+## Hand fix
+
+- Cause: the README ran `dotnet run --project cli -- scan PATH`, but `cli/` was empty and `src/Library.csproj` (factory-owned) is a class library, so there was no console host. An empty template `src/Text.cs` was also tracked.
+- Fix: new console project `cli/Cli.csproj` (assembly `efrev`, not packable) referencing the library, with a one-line `cli/Program.cs` that calls `Cli.Run`; added it to `Library.sln` with its `packages.lock.json`. The library project is untouched. Removed the empty template files `src/Text.cs`, `src/BlankInputException.cs` and `tests/TextTests.cs`.
+- Time: about 35 minutes by hand (Claude subscription, no API spend).
