@@ -1,6 +1,8 @@
 ---
 name: ef-core-migrations-review
 description: "Review EF Core migrations and LINQ queries in source files: destructive operations, N+1 patterns, client-side evaluation, missing indexes and AsNoTracking. Static, offline. Use when adding an EF Core migration or a LINQ query is slow."
+metadata:
+  version: "1.0.0"
 ---
 
 # EF Core migrations review (lite)
@@ -9,6 +11,14 @@ description: "Review EF Core migrations and LINQ queries in source files: destru
 
 - A migration was added or generated (files under `Migrations/`).
 - A query is slow, the logs show N+1, or a DbContext or repository is under review.
+
+## When NOT to use
+
+- Migrations in Flyway, Liquibase, goose or sqlx: use zero-downtime-migrations.
+- A plan from a real database: use postgres-explain-review or mysql-explain-tuning with the exported EXPLAIN.
+- General .NET code review: use dotnet-modern.
+- Porting from EF6 on .NET Framework: use dotnet-framework-to-net8-migration.
+- Confirming client-side evaluation at runtime: the scan is static; check EF Core logs for confirmation.
 
 ## Agent flow
 
