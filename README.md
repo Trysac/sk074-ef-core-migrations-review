@@ -6,12 +6,27 @@ client-side evaluation, missing indexes and AsNoTracking. Static and offline: it
 
 ## Install
 
+The NuGet package is not published yet. Reference the library from a checkout:
+
 ```
-dotnet add package Trysac.EfCoreMigrationsReview
+git clone https://github.com/Trysac/sk074-ef-core-migrations-review.git
+dotnet add <your-project>.csproj reference sk074-ef-core-migrations-review/src/Library.csproj
 ```
 
 Or run from a checkout: `dotnet run --project cli -- scan PATH`. The free skill under
 `skill/ef-core-migrations-review/` needs no build at all.
+
+## Use it in an agent
+
+The skill is the folder `skill/ef-core-migrations-review/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk074-ef-core-migrations-review.git
+mkdir -p ~/.claude/skills
+cp -r sk074-ef-core-migrations-review/skill/ef-core-migrations-review ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Review the new EF Core migration.") or call it by name: `/ef-core-migrations-review`.
 
 ## Usage
 
