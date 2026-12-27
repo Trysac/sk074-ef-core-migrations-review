@@ -7,7 +7,7 @@
 - **Supply chain**: a compromised NuGet package, SDK or CI action. Mitigation: base class library
   only, every package pinned to an exact version with a committed `packages.lock.json` restored in
   locked mode, `dotnet list package --vulnerable` (the NuGet advisory database) and OSV-Scanner over
-  the lock files in the gates, Dependabot weekly updates, actions pinned by commit SHA, minimal
+  the lock files in the gates, actions pinned by commit SHA, minimal
   workflow permissions, the SDK pinned in `global.json`.
 - **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
   and in CI; `.env` files are git-ignored.
